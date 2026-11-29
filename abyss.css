@@ -2969,6 +2969,25 @@ header .media-bar-settings-button img,
     opacity: 0.78 !important;
 }
 
+/* Jellyfin paints a solid accent pill on the hovered/focused header button and
+   sets a dark contrast colour, but the forced icon colour above wins, leaving a
+   cream glyph on a cream pill. Put the contrast colour back for those states. */
+header :is(.headerButton, .MuiIconButton-root):is(:hover, :focus, .show-focus) :is(.material-icons, svg) {
+    color: var(--remix-on-accent) !important;
+}
+
+/* The random-item dice is a stroke icon; filling it paints the square solid. */
+#randomItemButtonContainer svg,
+#randomItemButtonContainer svg * {
+    fill: none !important;
+}
+
+/* The Media Bar settings glyph is a bitmap and needs the same dark-on-accent
+   treatment when its button is focused. */
+header :is(.headerButton, .MuiIconButton-root):is(:hover, :focus, .show-focus) img {
+    filter: brightness(0) saturate(100%) opacity(0.85) !important;
+}
+
 /* JE's header tray mixes 46/48/56px buttons on TV; put them on one baseline. */
 :is(.layout-tv, .media-bar-tv-mode) .je-header-buttons-tray {
     align-items: center !important;

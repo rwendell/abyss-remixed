@@ -257,3 +257,34 @@ body:has(#videoOsdPage) #slides-container .mute-button,
 body:has(#videoOsdPage) #slides-container .pause-button {
     display: none !important;
 }
+
+/* MBE hardcodes Jellyfin blue (#00a4dc) in its settings panel and controls. */
+.media-bar-client-tab.active {
+    background-color: rgb(var(--abyss-accent)) !important;
+    color: var(--remix-on-accent) !important;
+}
+.media-bar-switch input:checked + .media-bar-slider {
+    background-color: rgb(var(--abyss-accent)) !important;
+}
+.media-bar-settings-section-title,
+.media-bar-github-link {
+    color: rgb(var(--abyss-accent)) !important;
+}
+.media-bar-settings-button:hover {
+    background-color: rgba(var(--abyss-accent), 0.2) !important;
+    color: rgb(var(--abyss-accent)) !important;
+}
+.media-bar-volume-slider,
+.media-bar-volume-modal-slider {
+    background: linear-gradient(
+        to right,
+        rgb(var(--abyss-accent)) 0%,
+        rgb(var(--abyss-accent)) var(--volume-percent, 40%),
+        rgba(255, 255, 255, 0.2) var(--volume-percent, 40%),
+        rgba(255, 255, 255, 0.2) 100%
+    ) !important;
+}
+select.media-bar-select:focus {
+    border-color: rgb(var(--abyss-accent)) !important;
+    box-shadow: 0 0 0 3px rgba(var(--abyss-accent), 0.2) !important;
+}
