@@ -12,17 +12,17 @@
  * Copy the block into your own Custom CSS and edit the values to make it yours.
  */
 :root {
-    /* Abyss core */
-    --abyss-accent: 127, 168, 212;
-    --abyss-accent-channel: 127 168 212;
+    /* Abyss core — accent is Kissa fg_muted, not the palette's blue */
+    --abyss-accent: 212, 196, 168;
+    --abyss-accent-channel: 212 196 168;
     --abyss-glass-tint: 43, 40, 34;
     --abyss-indicator: 71, 68, 63;
 
     /* Remixed tokens */
     --remix-text: 250, 240, 230;
-    --remix-subdue: 166, 152, 132;
+    --remix-subdue: 184, 164, 140;  /* fg_subtle */
     --remix-surface: 36, 32, 25;
-    --remix-highlight: 255, 255, 255;
+    --remix-highlight: 232, 213, 183;  /* fg_dim */
     --remix-on-accent: #1F1C16;
     --remix-info-banner: #242019;
     --remix-card-1: #1F1C16;

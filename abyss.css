@@ -2961,12 +2961,11 @@ header svg {
 }
 
 /* Bitmap marks (Jellyfin logo, MBE settings glyph) ignore colour/fill. The
-   filter is matched to the default accent; retune it if you change the accent
-   drastically. */
+   filter is tuned to Kissa fg_muted; retune it if you change the accent. */
 header a img[src*="icon-transparent"],
 header .media-bar-settings-button img,
 :is(.layout-tv, .media-bar-tv-mode) .headerButton img {
-    filter: brightness(0) saturate(100%) invert(65%) sepia(90%) saturate(300%) hue-rotate(185deg) brightness(85%) !important;
+    filter: brightness(0) saturate(100%) invert(76%) sepia(10%) saturate(550%) hue-rotate(0deg) brightness(100%) !important;
     opacity: 0.78 !important;
 }
 
