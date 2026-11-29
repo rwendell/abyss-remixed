@@ -1,3 +1,11 @@
+> **Abyss Remixed** — a fork of [Abyss](https://github.com/AumGupta/abyss-jellyfin).
+> It keeps upstream's `abyss.css` plus the Jellyfin Enhanced and Media Bar Enhanced
+> overrides, folds in the TV header, clock and control fixes, and exposes every
+> colour as a CSS variable (`--abyss-*`, `--remix-*`). Import `min.css` for the
+> Kissa Macchiato palette instead of setting them by hand. The documentation site
+> lives on the [`docs` branch](https://github.com/rwendell/abyss-remixed/tree/docs)
+> so `main` stays well under jsDelivr's 50 MB package limit.
+
 <div align="center">
 
 # [Abyss](https://aumgupta.github.io/abyss-jellyfin/) for Jellyfin
