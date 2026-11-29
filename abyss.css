@@ -2949,28 +2949,15 @@ html[data-theme="dark"] .MuiDrawer-root *,
     color: rgb(var(--remix-text)) !important;
 }
 
-/* Plugin buttons (Requests, random, Media Bar settings) render at full accent
-   while the rest of the header sits at 78%. Normalise them. */
-header button,
-header .MuiIconButton-root,
-header .headerButton,
-header .material-icons,
-header svg {
-    color: rgba(var(--abyss-accent), 0.78) !important;
-    fill: rgba(var(--abyss-accent), 0.78) !important;
-}
-
-/* Bitmap marks (Jellyfin logo, MBE settings glyph) ignore colour/fill. The
-   filter is tuned to Kissa fg_muted; retune it if you change the accent. */
-header a img[src*="icon-transparent"],
-header .media-bar-settings-button img,
+/* Bitmap marks (the MBE settings glyph) ignore colour/fill. The filter is tuned
+   to Kissa fg_muted; retune it if you change the accent. */
 :is(.layout-tv, .media-bar-tv-mode) .headerButton img {
     filter: brightness(0) saturate(100%) invert(76%) sepia(10%) saturate(550%) hue-rotate(0deg) brightness(100%) !important;
     opacity: 0.78 !important;
 }
 
 /* Jellyfin paints a solid accent pill on the hovered/focused header button and
-   sets a dark contrast colour, but the forced icon colour above wins, leaving a
+   sets a dark contrast colour, but the forced icon colour below wins, leaving a
    cream glyph on a cream pill. Put the contrast colour back for those states. */
 .skinHeader :is(.headerButton, .MuiIconButton-root):is(:hover, :focus, .show-focus) :is(.material-icons, svg) {
     color: var(--remix-on-accent) !important;
@@ -2985,11 +2972,6 @@ header .media-bar-settings-button img,
     color: inherit !important;
 }
 
-/* The Media Bar settings glyph is a bitmap and needs the same dark-on-accent
-   treatment when its button is focused. */
-.skinHeader :is(.headerButton, .MuiIconButton-root):is(:hover, :focus, .show-focus) img {
-    filter: brightness(0) saturate(100%) opacity(0.85) !important;
-}
 
 /* JE's header tray mixes 46/48/56px buttons on TV; put them on one baseline. */
 :is(.layout-tv, .media-bar-tv-mode) .je-header-buttons-tray {
