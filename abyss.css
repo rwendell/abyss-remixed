@@ -2956,6 +2956,11 @@ html[data-theme="dark"] .MuiDrawer-root *,
     opacity: 0.78 !important;
 }
 
+/* MBE swaps the settings glyph to a hardcoded blue filter while it is focused. */
+:is(.layout-tv, .media-bar-tv-mode) .headerButton.media-bar-settings-button:is(:focus, :focus-visible, .is-focused) img {
+    filter: brightness(0) saturate(100%) invert(76%) sepia(10%) saturate(550%) hue-rotate(0deg) brightness(100%) !important;
+}
+
 /* Jellyfin paints a solid accent pill on the hovered/focused header button and
    sets a dark contrast colour, but the forced icon colour below wins, leaving a
    cream glyph on a cream pill. Put the contrast colour back for those states. */
