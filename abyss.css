@@ -2980,6 +2980,7 @@ header .media-bar-settings-button img,
 #randomItemButtonContainer svg,
 #randomItemButtonContainer svg * {
     fill: none !important;
+    color: inherit !important;
 }
 
 /* The Media Bar settings glyph is a bitmap and needs the same dark-on-accent

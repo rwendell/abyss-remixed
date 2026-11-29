@@ -285,6 +285,14 @@ body .media-bar-volume-modal-slider {
         rgba(255, 255, 255, 0.2) 100%
     ) !important;
 }
+body .media-bar-btn-submit {
+    background-image: linear-gradient(135deg, rgb(var(--abyss-accent)), rgba(var(--abyss-accent), 0.78)) !important;
+    color: var(--remix-on-accent) !important;
+    box-shadow: 0 4px 12px rgba(var(--abyss-accent), 0.25) !important;
+}
+body .media-bar-volume-badge {
+    color: rgb(var(--abyss-accent)) !important;
+}
 body select.media-bar-select:focus {
     border-color: rgb(var(--abyss-accent)) !important;
     box-shadow: 0 0 0 3px rgba(var(--abyss-accent), 0.2) !important;
