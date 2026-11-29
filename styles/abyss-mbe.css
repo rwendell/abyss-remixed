@@ -308,3 +308,21 @@ body select.media-bar-select:focus {
 #slides-container .pause-button:focus:focus i {
     color: rgb(var(--remix-highlight)) !important;
 }
+
+/* MBE grows its bar controls to 1.15 and adds a Jellyfin-blue glow on TV focus.
+   Keep a highlight instead of the zoom, and use the theme accent. */
+:is(.layout-tv, .media-bar-tv-mode) #slides-container :is(.detail-button, .favorite-button):not(.play-button):is(:focus, :focus-visible, .is-focused) {
+    background: rgba(var(--abyss-accent), 0.22) !important;
+    box-shadow: inset 0 0 0 2px rgba(var(--abyss-accent), 0.9) !important;
+    outline: none !important;
+    transform: none !important;
+    font-weight: inherit !important;
+}
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .play-button:is(:focus, :focus-visible, .is-focused) {
+    background: rgb(var(--abyss-accent)) !important;
+    color: var(--remix-on-accent) !important;
+    box-shadow: inset 0 0 0 2px var(--remix-on-accent) !important;
+    outline: none !important;
+    transform: none !important;
+    font-weight: inherit !important;
+}
