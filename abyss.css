@@ -3075,3 +3075,16 @@ body:is(.layout-tv, .media-bar-tv-mode):not(:has(#videoOsdPage)) .skinHeader {
 body:is(.layout-tv, .media-bar-tv-mode):not(:has(#videoOsdPage)) .skinHeader-withBackground::before {
     background: linear-gradient(to bottom, rgba(20, 18, 14, 0.9), rgba(20, 18, 14, 0)) !important;
 }
+
+/* TV: no scrollbars, and no focus scaling on header actions that could nudge
+   the page while arrowing between them. */
+body:is(.layout-tv, .media-bar-tv-mode) {
+    scrollbar-width: none;
+}
+body:is(.layout-tv, .media-bar-tv-mode) ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+body:is(.layout-tv, .media-bar-tv-mode) .skinHeader :is(.headerButton, .MuiIconButton-root) {
+    transform: none !important;
+}
