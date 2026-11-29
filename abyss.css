@@ -2998,7 +2998,7 @@ header .media-bar-settings-button img,
 /* The TV clock is a bare string in the icon tray by default. The docked card
    needs a clear header, which only the home page has; everywhere else (library,
    search, settings) it would sit on the page title, so keep the plain text. */
-body:has(#indexPage:not(.hide)) :is(.layout-tv, .media-bar-tv-mode) .currentTimeText {
+:is(body.layout-tv, body.media-bar-tv-mode):has(#indexPage:not(.hide)) .currentTimeText {
     position: absolute;
     left: 2.6rem;
     top: 2.2rem;
