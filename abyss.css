@@ -2951,7 +2951,7 @@ html[data-theme="dark"] .MuiDrawer-root *,
 
 /* Bitmap marks (the MBE settings glyph) ignore colour/fill. The filter is tuned
    to Kissa fg_muted; retune it if you change the accent. */
-:is(.layout-tv, .media-bar-tv-mode) .headerButton img {
+.skinHeader .headerButton img {
     filter: brightness(0) saturate(100%) invert(76%) sepia(10%) saturate(550%) hue-rotate(0deg) brightness(100%) !important;
     opacity: 0.78 !important;
 }
@@ -2961,10 +2961,12 @@ html[data-theme="dark"] .MuiDrawer-root *,
     filter: brightness(0) saturate(100%) invert(76%) sepia(10%) saturate(550%) hue-rotate(0deg) brightness(100%) !important;
 }
 
-/* Jellyfin paints a solid accent pill on the hovered/focused header button and
-   sets a dark contrast colour, but the forced icon colour below wins, leaving a
-   cream glyph on a cream pill. Put the contrast colour back for those states. */
-.skinHeader :is(.headerButton, .MuiIconButton-root):is(:hover, :focus, .show-focus) :is(.material-icons, svg) {
+/* In TV layouts Jellyfin paints a solid accent pill on the focused header
+   button and sets a dark contrast colour, but the forced icon colour below
+   wins, leaving a cream glyph on a cream pill. Match on :focus only:
+   .show-focus is sticky and would darken every icon at rest, and hover paints
+   a dark wash rather than the pill. */
+:is(.layout-tv, .media-bar-tv-mode) .skinHeader :is(.headerButton, .MuiIconButton-root):is(:focus, :focus-visible) :is(.material-icons, svg) {
     color: var(--remix-on-accent) !important;
 }
 
@@ -2989,10 +2991,11 @@ html[data-theme="dark"] .MuiDrawer-root *,
     height: 4.6rem !important;
     min-height: 4.6rem !important;
 }
-:is(.layout-tv, .media-bar-tv-mode) .headerButton,
-:is(.layout-tv, .media-bar-tv-mode) .headerButton *:not(img),
-:is(.layout-tv, .media-bar-tv-mode) .MuiIconButton-root,
-:is(.layout-tv, .media-bar-tv-mode) .MuiIconButton-root *:not(img) {
+/* Header actions use one accent treatment in every layout mode. */
+.skinHeader .headerButton,
+.skinHeader .headerButton *:not(img),
+.skinHeader .MuiIconButton-root,
+.skinHeader .MuiIconButton-root *:not(img) {
     color: rgba(var(--abyss-accent), 0.78) !important;
     fill: rgba(var(--abyss-accent), 0.78) !important;
 }
