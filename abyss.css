@@ -3050,3 +3050,16 @@ html[data-theme="dark"] .MuiDrawer-root *,
 body:has(#videoOsdPage) .currentTimeText {
     display: none !important;
 }
+
+/* Upstream only scales the tab label on focus, so the focused tab reads as
+   "the text got bigger" and nothing else. Add a filled state plus a ring. */
+:is(.layout-tv, .media-bar-tv-mode) .headerTabs .emby-tab-button:is(:hover, :focus, :focus-visible) {
+    background: rgba(var(--abyss-accent), 0.16) !important;
+    color: rgb(var(--abyss-accent)) !important;
+    border-color: rgba(var(--abyss-accent), 0.7) !important;
+}
+:is(.layout-tv, .media-bar-tv-mode) .headerTabs .emby-tab-button:is(:hover, :focus, :focus-visible).emby-tab-button-active {
+    background: rgb(var(--abyss-accent)) !important;
+    color: var(--remix-on-accent) !important;
+    border-color: var(--remix-on-accent) !important;
+}
