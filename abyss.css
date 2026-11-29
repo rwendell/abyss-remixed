@@ -2977,7 +2977,9 @@ header .media-bar-settings-button img,
 }
 
 /* The random-item dice is a stroke icon; filling it paints the square solid. */
-#randomItemButtonContainer svg,
+#randomItemButtonContainer svg {
+    fill: none !important;
+}
 #randomItemButtonContainer svg * {
     fill: none !important;
     color: inherit !important;
