@@ -3088,3 +3088,13 @@ body:is(.layout-tv, .media-bar-tv-mode) ::-webkit-scrollbar {
 body:is(.layout-tv, .media-bar-tv-mode) .skinHeader :is(.headerButton, .MuiIconButton-root) {
     transform: none !important;
 }
+
+/* The page itself scrolls on <html>, so the body rule above never reaches the
+   root scrollbar. Match it from the root instead. */
+html:has(> body:is(.layout-tv, .media-bar-tv-mode)) {
+    scrollbar-width: none !important;
+}
+html:has(> body:is(.layout-tv, .media-bar-tv-mode))::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+}
