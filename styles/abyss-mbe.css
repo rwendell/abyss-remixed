@@ -297,3 +297,14 @@ body select.media-bar-select:focus {
     border-color: rgb(var(--abyss-accent)) !important;
     box-shadow: 0 0 0 3px rgba(var(--abyss-accent), 0.2) !important;
 }
+
+/* The volume/pause pill had no visible focus state for remote navigation. */
+#slides-container .mute-button:focus:focus,
+#slides-container .pause-button:focus:focus {
+    background: rgba(var(--abyss-accent), 0.28) !important;
+    box-shadow: inset 0 0 0 2px rgba(var(--abyss-accent), 0.9) !important;
+}
+#slides-container .mute-button:focus:focus i,
+#slides-container .pause-button:focus:focus i {
+    color: rgb(var(--remix-highlight)) !important;
+}
