@@ -3025,3 +3025,9 @@ header .media-bar-settings-button img,
         transform: none;
     }
 }
+
+/* The clock card belongs to the library shell, not the video OSD. Jellyfin
+   keeps the header mounted over the player, so hide it during playback. */
+body:has(#videoOsdPage) .currentTimeText {
+    display: none !important;
+}

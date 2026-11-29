@@ -251,3 +251,9 @@
 #slides-container .pause-button::before {
     display: none !important;
 }
+
+/* The bar's own controls must not float over the video player. */
+body:has(#videoOsdPage) #slides-container .mute-button,
+body:has(#videoOsdPage) #slides-container .pause-button {
+    display: none !important;
+}
