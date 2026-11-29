@@ -328,18 +328,15 @@ body select.media-bar-select:focus {
 }
 
 /* MBE zooms the settings glyph 1.35x on TV focus and drops its background.
-   Use the same accent circle as the rest of the header instead of the zoom. */
-:is(.layout-tv, .media-bar-tv-mode) .skinHeader .media-bar-settings-button:is(:focus, :focus-visible, .is-focused) {
+   Match the other header buttons: solid accent tile, dark glyph. */
+:is(.layout-tv, .media-bar-tv-mode) .skinHeader .media-bar-settings-button:is(:hover, :focus, :focus-visible, .is-focused) {
     transform: none !important;
-    background-color: rgba(var(--abyss-accent), 0.22) !important;
-    border-radius: 50% !important;
-    box-shadow: inset 0 0 0 2px rgba(var(--abyss-accent), 0.9) !important;
+    background-color: rgb(var(--abyss-accent)) !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
     outline: none !important;
 }
-:is(.layout-tv, .media-bar-tv-mode) .skinHeader .media-bar-settings-button:is(:focus, :focus-visible, .is-focused) img {
+:is(.layout-tv, .media-bar-tv-mode) .skinHeader .media-bar-settings-button:is(:hover, :focus, :focus-visible, .is-focused) img {
     transform: none !important;
-}
-:is(.layout-tv, .media-bar-tv-mode) .skinHeader .media-bar-settings-button:hover {
-    background-color: rgba(var(--abyss-accent), 0.18) !important;
-    border-radius: 50% !important;
+    filter: brightness(0) saturate(100%) opacity(0.85) !important;
 }
