@@ -2951,7 +2951,7 @@ html[data-theme="dark"] .MuiDrawer-root *,
 
 /* Bitmap marks (the MBE settings glyph) ignore colour/fill. The filter is tuned
    to Kissa fg_muted; retune it if you change the accent. */
-.skinHeader .headerButton img {
+:is(.skinHeader, header.MuiAppBar-root) .headerButton img {
     filter: brightness(0) saturate(100%) invert(76%) sepia(10%) saturate(550%) hue-rotate(0deg) brightness(100%) !important;
     opacity: 0.78 !important;
 }
@@ -2991,11 +2991,12 @@ html[data-theme="dark"] .MuiDrawer-root *,
     height: 4.6rem !important;
     min-height: 4.6rem !important;
 }
-/* Header actions use one accent treatment in every layout mode. */
-.skinHeader .headerButton,
-.skinHeader .headerButton *:not(img),
-.skinHeader .MuiIconButton-root,
-.skinHeader .MuiIconButton-root *:not(img) {
+/* Header actions use one accent treatment in every layout mode. Desktop puts
+   the plugin tray in a MUI AppBar <header>, TV keeps it inside .skinHeader. */
+:is(.skinHeader, header.MuiAppBar-root) .headerButton,
+:is(.skinHeader, header.MuiAppBar-root) .headerButton *:not(img),
+:is(.skinHeader, header.MuiAppBar-root) .MuiIconButton-root,
+:is(.skinHeader, header.MuiAppBar-root) .MuiIconButton-root *:not(img) {
     color: rgba(var(--abyss-accent), 0.78) !important;
     fill: rgba(var(--abyss-accent), 0.78) !important;
 }
