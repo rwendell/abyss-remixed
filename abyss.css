@@ -3098,3 +3098,11 @@ html:has(> body:is(.layout-tv, .media-bar-tv-mode))::-webkit-scrollbar {
     width: 0 !important;
     height: 0 !important;
 }
+
+/* Focusing a header icon adds an 8px top/bottom margin (Jellyfin reserves room
+   for the focus ring), which grows the header by 16px and shifts the clock and
+   tabs while arrowing across the row. Keep the vertical margin at zero. */
+:is(.layout-tv, .media-bar-tv-mode) .skinHeader :is(.headerButton, .MuiIconButton-root) {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
