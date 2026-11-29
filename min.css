@@ -1,0 +1,12 @@
+/*
+ * Abyss Remixed — single-import build.
+ *
+ *   @import url("https://cdn.jsdelivr.net/gh/rwendell/abyss-remixed@<commit>/min.css");
+ *
+ * Pulls in abyss.css and the Jellyfin Enhanced / Media Bar Enhanced overrides.
+ * The theme carries neutral default tokens; override any --abyss-* or
+ * --remix-* variable after the import to retheme it.
+ */
+@import url("./abyss.css");
+@import url("./styles/abyss-je.css");
+@import url("./styles/abyss-mbe.css");
