@@ -128,3 +128,126 @@
         top: calc(50% + 16.5vh) !important;
     }
 }
+
+/* ── Remixed: Media Bar Enhanced ──────────────────────────────────────── */
+
+/* MBE hardcodes pure white for its metadata; use the theme text instead. */
+#slides-container .plot,
+#slides-container .genre,
+#slides-container .misc-info {
+    color: rgb(var(--remix-text)) !important;
+}
+#slides-container .genre {
+    color: rgb(var(--remix-subdue)) !important;
+}
+
+/* One pill per metadata item. Upstream zeroes the row gap, which cramps them. */
+#slides-container .misc-info {
+    gap: 0.9rem !important;
+}
+#slides-container .misc-info * {
+    color: rgb(var(--remix-text)) !important;
+    background: transparent !important;
+}
+#slides-container .misc-info > * {
+    padding: 0.4em 0.95em !important;
+    border-radius: 999px !important;
+    background: rgba(var(--remix-surface), 0.78) !important;
+}
+
+#slides-container .detailButton {
+    color: rgb(var(--remix-text)) !important;
+    background: rgba(var(--remix-text), 0.12) !important;
+}
+#slides-container .detailButton.play-button {
+    background: rgb(var(--abyss-accent)) !important;
+    color: var(--remix-on-accent) !important;
+}
+#slides-container .detailButton .play-text {
+    color: var(--remix-on-accent) !important;
+}
+
+#slides-container .dots-container,
+#slides-container .dot {
+    color: rgb(var(--remix-subdue)) !important;
+}
+#slides-container .dot.active {
+    background: rgb(var(--abyss-accent)) !important;
+}
+
+/* MBE draws aquamarine dot separators that clip. The pill row is a flex
+   container with its own gap, so drop them there; genres are text nodes and
+   rely on that dot for whitespace, so keep the space and drop the glyph. */
+#slides-container .misc-info .separator-icon {
+    display: none !important;
+}
+#slides-container .genre .separator-icon {
+    display: inline-block;
+    width: 0.9em;
+    font-size: 0 !important;
+    color: transparent !important;
+}
+
+/* Media controls: mute is a plain toggle (the hover slider is removed). Mute
+   and pause form one pill after the Play/favourite group. */
+#slides-container .media-bar-volume-wrap {
+    display: none !important;
+}
+#slides-container .mute-button,
+#slides-container .pause-button {
+    display: grid !important;
+    place-items: center;
+    top: calc(50% + 17vh + 12px) !important;
+    width: 48px;
+    height: 50px;
+    background: rgba(var(--remix-surface), 0.55) !important;
+    color: rgb(var(--remix-text)) !important;
+    box-shadow: none;
+    transform: none !important;
+    transition: none;
+    animation: remix-fade-in 0.8s var(--abyss-ease) both 0.55s;
+}
+#slides-container .mute-button i,
+#slides-container .pause-button i {
+    color: rgb(var(--remix-text)) !important;
+    font-size: 22px !important;
+    text-shadow: none !important;
+    transition: color 0.15s, text-shadow 0.15s;
+}
+#slides-container .mute-button {
+    left: calc(4vw + 234px) !important;
+    border-radius: 25px 0 0 25px;
+}
+#slides-container .pause-button {
+    left: calc(4vw + 282px) !important;
+    border-radius: 0 25px 25px 0;
+}
+
+/* Only the icon under the pointer, or the one being pressed, lights up. Focus
+   is excluded because Jellyfin keeps focus on the last control. */
+#slides-container .mute-button:hover i,
+#slides-container .mute-button:active i,
+#slides-container .pause-button:hover i,
+#slides-container .pause-button:active i {
+    color: rgb(var(--remix-highlight)) !important;
+    text-shadow: 0 0 10px rgba(var(--abyss-accent), 0.95) !important;
+}
+
+/* MBE scales the focused control by 1.15; doubled selectors keep the pill
+   size, and its own hover circle is removed. */
+#slides-container .mute-button:focus:focus,
+#slides-container .mute-button:active:active,
+#slides-container .mute-button:focus-visible:focus-visible,
+#slides-container .mute-button.show-focus.show-focus,
+#slides-container .pause-button:focus:focus,
+#slides-container .pause-button:active:active,
+#slides-container .pause-button:focus-visible:focus-visible,
+#slides-container .pause-button.show-focus.show-focus {
+    outline: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+#slides-container .mute-button::before,
+#slides-container .pause-button::before {
+    display: none !important;
+}

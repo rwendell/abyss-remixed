@@ -56,6 +56,22 @@
     /* Rendering controls used by the optional Lite override */
     --abyss-backdrop-blur: 23px;
     --abyss-glass-blur: 15px;
+
+    /* ── Remixed tokens ──────────────────────────────────────────────────
+       Override these in Jellyfin's Custom CSS (after the @import lines) to
+       retheme without editing this file. Colours are R, G, B triplets so
+       rgba() variants work. */
+    --remix-text: 245, 245, 247;
+    --remix-subdue: 154, 154, 159;
+    --remix-surface: 42, 42, 42;
+    --remix-highlight: 255, 255, 255;
+    --remix-on-accent: #121212;
+    --remix-info-banner: #101010;
+    --remix-card-1: #0a0a0a;
+    --remix-card-2: #141414;
+    --remix-card-3: #212121;
+    --remix-card-4: #333333;
+    --remix-card-5: #666666;
 }
 
 /* Jellyfin 12 exposes the built-in theme palette as CSS variables. Keep the
@@ -915,7 +931,7 @@ html.abyss-spotlight-visible[data-theme="dark"] .MuiAppBar-root+div[aria-hidden=
 
 /* Infobanner */
 .infoBanner {
-    background: #101010;
+    background: var(--remix-info-banner);
 }
 
 /* Blurhash canvas */
@@ -926,23 +942,23 @@ html.abyss-spotlight-visible[data-theme="dark"] .MuiAppBar-root+div[aria-hidden=
 
 /* Default card backgrounds */
 .defaultCardBackground1 {
-    background-color: #0a0a0a;
+    background-color: var(--remix-card-1);
 }
 
 .defaultCardBackground2 {
-    background-color: #141414;
+    background-color: var(--remix-card-2);
 }
 
 .defaultCardBackground3 {
-    background-color: #212121;
+    background-color: var(--remix-card-3);
 }
 
 .defaultCardBackground4 {
-    background-color: #333333;
+    background-color: var(--remix-card-4);
 }
 
 .defaultCardBackground5 {
-    background-color: #666666;
+    background-color: var(--remix-card-5);
 }
 
 /* Hide card text in My Media section */
@@ -2921,5 +2937,91 @@ html[data-theme="dark"] .MuiDrawer-root *,
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+/* ── Remixed: header, clock and entrance ──────────────────────────────── */
+
+.skinHeader,
+.skinHeader .headerButton,
+.skinHeader .nav-item-text,
+.skinHeader a {
+    color: rgb(var(--remix-text)) !important;
+}
+
+/* Plugin buttons (Requests, random, Media Bar settings) render at full accent
+   while the rest of the header sits at 78%. Normalise them. */
+header button,
+header .MuiIconButton-root,
+header .headerButton,
+header .material-icons,
+header svg {
+    color: rgba(var(--abyss-accent), 0.78) !important;
+    fill: rgba(var(--abyss-accent), 0.78) !important;
+}
+
+/* Bitmap marks (Jellyfin logo, MBE settings glyph) ignore colour/fill. The
+   filter is matched to the default accent; retune it if you change the accent
+   drastically. */
+header a img[src*="icon-transparent"],
+header .media-bar-settings-button img,
+:is(.layout-tv, .media-bar-tv-mode) .headerButton img {
+    filter: brightness(0) saturate(100%) invert(65%) sepia(90%) saturate(300%) hue-rotate(185deg) brightness(85%) !important;
+    opacity: 0.78 !important;
+}
+
+/* JE's header tray mixes 46/48/56px buttons on TV; put them on one baseline. */
+:is(.layout-tv, .media-bar-tv-mode) .je-header-buttons-tray {
+    align-items: center !important;
+}
+:is(.layout-tv, .media-bar-tv-mode) .je-header-buttons-tray > * {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 4.6rem !important;
+    min-height: 4.6rem !important;
+}
+:is(.layout-tv, .media-bar-tv-mode) .headerButton,
+:is(.layout-tv, .media-bar-tv-mode) .headerButton *:not(img),
+:is(.layout-tv, .media-bar-tv-mode) .MuiIconButton-root,
+:is(.layout-tv, .media-bar-tv-mode) .MuiIconButton-root *:not(img) {
+    color: rgba(var(--abyss-accent), 0.78) !important;
+    fill: rgba(var(--abyss-accent), 0.78) !important;
+}
+
+/* The TV clock is a bare string in the icon tray by default; give it a card
+   docked on the left. */
+:is(.layout-tv, .media-bar-tv-mode) .currentTimeText {
+    position: absolute;
+    left: 2.6rem;
+    top: 2.2rem;
+    z-index: 1200;
+    padding: 0.55em 1.1em;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--remix-text), 0.15);
+    background: rgba(var(--remix-surface), 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: rgb(var(--remix-text)) !important;
+    font-size: 1.6rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    animation: remix-fade-in 0.8s var(--abyss-ease) both 0.5s;
+}
+
+/* Jellyfin 12's header uses paint containment, which clips the docked card. */
+:is(.layout-tv, .media-bar-tv-mode) .skinHeader {
+    contain: none !important;
+    overflow: visible !important;
+}
+
+@keyframes remix-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
     }
 }
