@@ -3001,34 +3001,14 @@ html[data-theme="dark"] .MuiDrawer-root *,
     fill: rgba(var(--abyss-accent), 0.78) !important;
 }
 
-/* Plain header text everywhere else: no card, no delayed fade. */
+/* The TV header clock is redundant: Plasma's task switcher already shows the
+   time. Drop it to free header space. */
 :is(.layout-tv, .media-bar-tv-mode) .currentTimeText {
-    animation: none;
-    color: inherit;
+    display: none !important;
 }
 
-/* The TV clock is a bare string in the icon tray by default. The docked card
-   needs a clear header, which only the home page has; everywhere else (library,
-   search, settings) it would sit on the page title, so keep the plain text. */
-:is(body.layout-tv, body.media-bar-tv-mode):has(#indexPage:not(.hide)) .currentTimeText {
-    position: absolute;
-    left: 2.6rem;
-    top: 2.2rem;
-    z-index: 1200;
-    padding: 0.4em 0.85em;
-    border-radius: 999px;
-    border: 1px solid rgba(var(--remix-text), 0.15);
-    background: rgba(var(--remix-surface), 0.78);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: rgb(var(--remix-text)) !important;
-    font-size: 1.3rem;
-    line-height: 1;
-    letter-spacing: 0.02em;
-    animation: remix-fade-in 0.8s var(--abyss-ease) both 0.5s;
-}
-
-/* Jellyfin 12's header uses paint containment, which clips the docked card. */
+/* Jellyfin 12's header uses paint containment, which can clip the focus rings
+   on the action tray. */
 :is(.layout-tv, .media-bar-tv-mode) .skinHeader {
     contain: none !important;
     overflow: visible !important;
@@ -3043,12 +3023,6 @@ html[data-theme="dark"] .MuiDrawer-root *,
         opacity: 1;
         transform: none;
     }
-}
-
-/* The clock card belongs to the library shell, not the video OSD. Jellyfin
-   keeps the header mounted over the player, so hide it during playback. */
-body:has(#videoOsdPage) .currentTimeText {
-    display: none !important;
 }
 
 /* Upstream only scales the tab label on focus, so the focused tab reads as
