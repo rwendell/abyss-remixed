@@ -3113,3 +3113,11 @@ html:has(> body:is(.layout-tv, .media-bar-tv-mode))::-webkit-scrollbar {
     margin-top: 0 !important;
     margin-bottom: 0 !important;
 }
+
+/* On TV the section tabs overlap the header row. The fixed header's scrim
+   (z-index 1) and .headerTop (z-index 2) were painting over them, so the tabs
+   looked buried and swallowed clicks. Put the tabs on top. */
+:is(.layout-tv, .media-bar-tv-mode) .skinHeader .headerTabs.sectionTabs {
+    position: relative;
+    z-index: 3;
+}
