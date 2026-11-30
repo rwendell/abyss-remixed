@@ -3113,11 +3113,16 @@ body:is(.layout-tv, .media-bar-tv-mode) .skinHeader .headerLeft .pageTitle {
         max-width: 100%;
         margin-inline: auto;
     }
+    body:is(.layout-tv, .media-bar-tv-mode) .headerTabs .emby-tab-button {
+        padding-left: 0.9em !important;
+        padding-right: 0.9em !important;
+        font-size: 100%;
+    }
     body:is(.layout-tv, .media-bar-tv-mode) .skinHeader .headerTabs.sectionTabs {
         position: absolute;
         top: 10px;
-        left: 170px;
-        right: 390px;
+        left: 160px;
+        right: 380px;
         width: auto;
         max-width: none;
         margin: 0 !important;
