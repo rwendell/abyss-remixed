@@ -3133,11 +3133,3 @@ body:is(.layout-tv, .media-bar-tv-mode) .skinHeader .headerLeft .pageTitle {
         overflow: hidden;
     }
 }
-
-/* Video trailers cannot play in QtWebEngine on the TV, which left a dead
-   YouTube iframe over a sharp still. Trailers are off server-side; blur the
-   still so the TV gets the calm backdrop the laptop had. */
-body:is(.layout-tv, .media-bar-tv-mode) #slides-container img.backdrop {
-    filter: blur(22px) saturate(1.15) brightness(0.8) !important;
-    transform: scale(1.08) !important;
-}
