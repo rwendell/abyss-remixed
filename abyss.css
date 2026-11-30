@@ -3123,7 +3123,9 @@ html:has(> body:is(.layout-tv, .media-bar-tv-mode))::-webkit-scrollbar {
 /* Narrow TV viewports cannot fit the six library tabs beside the action tray:
    give the tabs their own row instead of hiding either one. */
 @media (max-width: 1600px) {
-    :is(.layout-tv, .media-bar-tv-mode) .skinHeader .headerTabs.sectionTabs {
+    /* Only library pages: on Home the tabs still fit beside the tray, and a
+       second header row would sit on top of the hero logo. */
+    body:is(.layout-tv, .media-bar-tv-mode):has(#indexPage.hide) .skinHeader .headerTabs.sectionTabs {
         margin-top: 0 !important;
     }
 }
