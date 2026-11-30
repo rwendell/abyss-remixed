@@ -3072,6 +3072,13 @@ body:is(.layout-tv, .media-bar-tv-mode):not(:has(#videoOsdPage)) .skinHeader {
     left: 0 !important;
     right: 0 !important;
 }
+/* The fixed-header scrim must sit behind the header's own content, otherwise it
+   tints focused tiles (the MBE settings tile in particular) grey. */
+body:is(.layout-tv, .media-bar-tv-mode) .skinHeader .headerTop {
+    position: relative;
+    z-index: 2;
+}
+
 body:is(.layout-tv, .media-bar-tv-mode):not(:has(#videoOsdPage)) .skinHeader-withBackground::before {
     background: linear-gradient(to bottom, rgba(20, 18, 14, 0.9), rgba(20, 18, 14, 0)) !important;
 }

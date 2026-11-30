@@ -340,3 +340,10 @@ body select.media-bar-select:focus {
     transform: none !important;
     filter: brightness(0) saturate(100%) opacity(0.85) !important;
 }
+
+/* MBE round-robins the settings button to 50% on hover and animates it, which
+   leaves a fading circle after unhover. Keep the same 12px tile as the profile. */
+:is(.layout-tv, .media-bar-tv-mode) .skinHeader .media-bar-settings-button {
+    border-radius: 12px !important;
+    transition: none !important;
+}
