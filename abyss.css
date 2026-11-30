@@ -3116,6 +3116,9 @@ body:is(.layout-tv, .media-bar-tv-mode) .skinHeader .headerLeft .pageTitle {
         width: auto;
         max-width: none;
         margin: 0 !important;
+        /* The pill lives on .emby-tabs-slider; the wrapper stays clear so a
+           short tab set (Home) does not get a half-empty pill. */
+        background-color: transparent !important;
         border-radius: 50px;
         overflow: hidden;
     }
