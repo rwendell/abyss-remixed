@@ -3072,15 +3072,10 @@ body:is(.layout-tv, .media-bar-tv-mode):not(:has(#videoOsdPage)) .skinHeader {
     left: 0 !important;
     right: 0 !important;
 }
-/* The fixed-header scrim must sit behind the header's own content, otherwise it
-   tints focused tiles (the MBE settings tile in particular) grey. */
-body:is(.layout-tv, .media-bar-tv-mode) .skinHeader .headerTop {
-    position: relative;
-    z-index: 2;
-}
-
 body:is(.layout-tv, .media-bar-tv-mode):not(:has(#videoOsdPage)) .skinHeader-withBackground::before {
     background: linear-gradient(to bottom, rgba(20, 18, 14, 0.9), rgba(20, 18, 14, 0)) !important;
+    /* Behind the header's own content, above the page underneath. */
+    z-index: -1 !important;
 }
 
 /* TV: no scrollbars, and no focus scaling on header actions that could nudge
@@ -3114,10 +3109,21 @@ html:has(> body:is(.layout-tv, .media-bar-tv-mode))::-webkit-scrollbar {
     margin-bottom: 0 !important;
 }
 
-/* On TV the section tabs overlap the header row. The fixed header's scrim
-   (z-index 1) and .headerTop (z-index 2) were painting over them, so the tabs
-   looked buried and swallowed clicks. Put the tabs on top. */
+/* On TV the section tabs overlap the header row. Stack: scrim (background),
+   section tabs, then the right-hand action tray on top so its icons stay
+   visible. The tabs stay above .headerLeft so they are clickable. */
 :is(.layout-tv, .media-bar-tv-mode) .skinHeader .headerTabs.sectionTabs {
     position: relative;
-    z-index: 3;
+    z-index: 1;
+}
+:is(.layout-tv, .media-bar-tv-mode) .skinHeader .headerRight {
+    position: relative;
+    z-index: 2;
+}
+/* Narrow TV viewports cannot fit the six library tabs beside the action tray:
+   give the tabs their own row instead of hiding either one. */
+@media (max-width: 1600px) {
+    :is(.layout-tv, .media-bar-tv-mode) .skinHeader .headerTabs.sectionTabs {
+        margin-top: 0 !important;
+    }
 }
