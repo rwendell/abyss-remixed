@@ -3125,7 +3125,7 @@ html:has(> body:is(.layout-tv, .media-bar-tv-mode))::-webkit-scrollbar {
 @media (max-width: 1600px) {
     /* Only library pages: on Home the tabs still fit beside the tray, and a
        second header row would sit on top of the hero logo. */
-    body:is(.layout-tv, .media-bar-tv-mode):has(#indexPage.hide) .skinHeader .headerTabs.sectionTabs {
+    body:is(.layout-tv, .media-bar-tv-mode):not(:has(#indexPage:not(.hide))) .skinHeader .headerTabs.sectionTabs {
         margin-top: 0 !important;
     }
 }
