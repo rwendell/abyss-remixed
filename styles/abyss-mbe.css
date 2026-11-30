@@ -353,8 +353,8 @@ body select.media-bar-select:focus {
 /* The OS reduced-motion blanket shortens every animation to 0.01ms, which
    silently killed the only entrance cue the controls had. Keep this one. */
 @media (prefers-reduced-motion: reduce) {
-    #slides-container .mute-button,
-    #slides-container .pause-button {
+    :is(.layout-tv, .media-bar-tv-mode) #slides-container .mute-button,
+    :is(.layout-tv, .media-bar-tv-mode) #slides-container .pause-button {
         animation-duration: 0.8s !important;
     }
 }
