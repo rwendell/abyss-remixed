@@ -189,12 +189,14 @@
 }
 
 /* Media controls: mute is a plain toggle (the hover slider is removed). Mute
-   and pause form one pill after the Play/favourite group. */
+   and pause form one pill after the Play/favourite group. TV only: on mobile
+   MBE has its own control layout and the pill geometry overlaps the trailer
+   and play buttons. */
 #slides-container .media-bar-volume-wrap {
     display: none !important;
 }
-#slides-container .mute-button,
-#slides-container .pause-button {
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .mute-button,
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .pause-button {
     display: grid !important;
     place-items: center;
     top: calc(50% + 17vh + 12px) !important;
@@ -207,48 +209,48 @@
     transition: none;
     animation: remix-fade-in 0.8s var(--abyss-ease) both 0.55s;
 }
-#slides-container .mute-button i,
-#slides-container .pause-button i {
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .mute-button i,
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .pause-button i {
     color: rgb(var(--remix-text)) !important;
     font-size: 22px !important;
     text-shadow: none !important;
     transition: color 0.15s, text-shadow 0.15s;
 }
-#slides-container .mute-button {
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .mute-button {
     left: calc(4vw + 234px) !important;
     border-radius: 25px 0 0 25px;
 }
-#slides-container .pause-button {
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .pause-button {
     left: calc(4vw + 282px) !important;
     border-radius: 0 25px 25px 0;
 }
 
 /* Only the icon under the pointer, or the one being pressed, lights up. Focus
    is excluded because Jellyfin keeps focus on the last control. */
-#slides-container .mute-button:hover i,
-#slides-container .mute-button:active i,
-#slides-container .pause-button:hover i,
-#slides-container .pause-button:active i {
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .mute-button:hover i,
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .mute-button:active i,
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .pause-button:hover i,
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .pause-button:active i {
     color: rgb(var(--remix-highlight)) !important;
     text-shadow: 0 0 10px rgba(var(--abyss-accent), 0.95) !important;
 }
 
 /* MBE scales the focused control by 1.15; doubled selectors keep the pill
    size, and its own hover circle is removed. */
-#slides-container .mute-button:focus:focus,
-#slides-container .mute-button:active:active,
-#slides-container .mute-button:focus-visible:focus-visible,
-#slides-container .mute-button.show-focus.show-focus,
-#slides-container .pause-button:focus:focus,
-#slides-container .pause-button:active:active,
-#slides-container .pause-button:focus-visible:focus-visible,
-#slides-container .pause-button.show-focus.show-focus {
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .mute-button:focus:focus,
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .mute-button:active:active,
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .mute-button:focus-visible:focus-visible,
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .mute-button.show-focus.show-focus,
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .pause-button:focus:focus,
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .pause-button:active:active,
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .pause-button:focus-visible:focus-visible,
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .pause-button.show-focus.show-focus {
     outline: none !important;
     box-shadow: none !important;
     transform: none !important;
 }
-#slides-container .mute-button::before,
-#slides-container .pause-button::before {
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .mute-button::before,
+:is(.layout-tv, .media-bar-tv-mode) #slides-container .pause-button::before {
     display: none !important;
 }
 
