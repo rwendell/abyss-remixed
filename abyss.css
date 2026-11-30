@@ -3108,6 +3108,11 @@ body:is(.layout-tv, .media-bar-tv-mode) .skinHeader .headerLeft .pageTitle {
     body:is(.layout-tv, .media-bar-tv-mode) .headerTop {
         padding: 1em 0 !important;
     }
+    body:is(.layout-tv, .media-bar-tv-mode) .headerTabs .emby-tabs-slider {
+        width: fit-content;
+        max-width: 100%;
+        margin-inline: auto;
+    }
     body:is(.layout-tv, .media-bar-tv-mode) .skinHeader .headerTabs.sectionTabs {
         position: absolute;
         top: 10px;
