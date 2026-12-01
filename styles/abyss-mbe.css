@@ -358,3 +358,10 @@ body select.media-bar-select:focus {
         animation-duration: 0.8s !important;
     }
 }
+
+/* The Trailer button sits between Play and the favourite and shifts the
+   absolutely positioned volume pill on top of it. Video trailers are off;
+   drop the button on TV so the row stays info/Play/favourite/pill. */
+body:is(.layout-tv, .media-bar-tv-mode) #slides-container .trailer-button {
+    display: none !important;
+}
