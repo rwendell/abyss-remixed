@@ -189,15 +189,15 @@
 }
 
 /* Media controls: mute is a plain toggle (the hover slider is removed). Mute
-   and pause form one pill after the Play/favourite group. TV only: on mobile
-   MBE has its own control layout and the pill geometry overlaps the trailer
-   and play buttons. */
+   and pause form one pill after the Play/favourite group, and only while the
+   active slide has a trailer video. TV only: on mobile MBE has its own control
+   layout and the pill geometry overlaps the trailer and play buttons. */
 #slides-container .media-bar-volume-wrap {
     display: none !important;
 }
 :is(.layout-tv, .media-bar-tv-mode) #slides-container .mute-button,
 :is(.layout-tv, .media-bar-tv-mode) #slides-container .pause-button {
-    display: grid !important;
+    display: none !important;
     place-items: center;
     top: calc(50% + 17vh + 12px) !important;
     width: 48px;
@@ -208,6 +208,13 @@
     transform: none !important;
     transition: none;
     animation: remix-fade-in 0.8s var(--abyss-ease) both 0.55s;
+}
+/* Trailer mode only. MBE adds .video-backdrop to a slide when it has a trailer
+   to play (and hides its own mute button otherwise); without one the pill has
+   nothing to control. */
+:is(.layout-tv, .media-bar-tv-mode) #slides-container:has(.slide.active .video-backdrop) .mute-button,
+:is(.layout-tv, .media-bar-tv-mode) #slides-container:has(.slide.active .video-backdrop) .pause-button {
+    display: grid !important;
 }
 :is(.layout-tv, .media-bar-tv-mode) #slides-container .mute-button i,
 :is(.layout-tv, .media-bar-tv-mode) #slides-container .pause-button i {
