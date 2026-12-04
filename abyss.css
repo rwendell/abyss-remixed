@@ -3096,8 +3096,9 @@ html:has(> body:is(.layout-tv, .media-bar-tv-mode))::-webkit-scrollbar {
 }
 /* Narrow TV viewports cannot fit the six library tabs beside the action tray:
    give the tabs their own row instead of hiding either one. */
-/* The header title repeats the active tab and is not a link. */
-body:is(.layout-tv, .media-bar-tv-mode) .skinHeader .headerLeft .pageTitle {
+/* The header title repeats the active tab and is not a link. Keep it on the
+   video page, where it carries the now-playing title and episode number. */
+body:is(.layout-tv, .media-bar-tv-mode):not(:has(#videoOsdPage)) .skinHeader .headerLeft .pageTitle {
     display: none !important;
 }
 
